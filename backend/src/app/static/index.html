@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL THINGS</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --blue: #3b82f6;
+    --blue-dark: #1d4ed8;
+    --blue-glow: #60a5fa;
+    --green: #22c55e;
+    --yellow: #eab308;
+    --red: #ef4444;
+    --orange: #f97316;
+    --purple: #a855f7;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.04);
+    --shadow-lg: 0 4px 24px rgba(0,0,0,.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    min-height: 100vh;
+  }
+
+  /* ── Login Screen ── */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 50%, var(--navy-light) 100%);
+  }
+
+  .login-card {
+    background: white;
+    border-radius: 16px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.3);
+  }
+
+  .login-card h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-align: center;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, var(--navy), var(--blue-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .login-card .subtitle {
+    text-align: center;
+    color: var(--gray-400);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    background: var(--gray-50);
+  }
+
+  .form-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+    background: white;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    font-size: 16px;
+    padding: 14px;
+    margin-top: 8px;
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(29,78,216,.35); }
+
+  .btn-back {
+    background: var(--gray-100);
+    color: var(--gray-600);
+    font-size: 13px;
+    padding: 8px 16px;
+    gap: 6px;
+  }
+
+  .btn-back:hover { background: var(--gray-200); }
+
+  .login-hint {
+    margin-top: 24px;
+    padding: 12px 16px;
+    background: var(--gray-50);
+    border-radius: 8px;
+    border: 1px solid var(--gray-200);
+  }
+
+  .login-hint p { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
+  .login-hint code { background: var(--gray-200); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+  .error-msg { color: var(--red); font-size: 14px; text-align: center; margin-top: 12px; display: none; }
+
+  /* ── App Shell ── */
+  #app-screen { display: none; min-height: 100vh; }
+
+  .topbar {
+    background: var(--navy);
+    color: white;
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .topbar-brand {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  .topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .topbar-user span { font-size: 14px; color: var(--gray-300); }
+
+  .topbar-user button {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.15);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+
+  .topbar-user button:hover { background: rgba(255,255,255,.2); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px; }
+
+  /* ── Breadcrumbs ── */
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--gray-400);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumbs a {
+    color: var(--blue);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .breadcrumbs .sep { color: var(--gray-300); }
+  .breadcrumbs .current { color: var(--gray-700); font-weight: 600; }
+
+  /* ── Page Header ── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .page-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  /* ── Status Badges ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .badge-active, .badge-in_progress { background: #dbeafe; color: #1d4ed8; }
+  .badge-done, .badge-completed { background: #dcfce7; color: #15803d; }
+  .badge-todo, .badge-backlog, .badge-planning { background: #f1f5f9; color: #475569; }
+  .badge-draft { background: #fef9c3; color: #a16207; }
+  .badge-on_hold, .badge-blocked { background: #fee2e2; color: #dc2626; }
+  .badge-in_review { background: #f3e8ff; color: #7c3aed; }
+  .badge-critical { background: #fee2e2; color: #dc2626; }
+  .badge-high { background: #ffedd5; color: #c2410c; }
+  .badge-medium { background: #fef9c3; color: #a16207; }
+  .badge-low { background: #f1f5f9; color: #64748b; }
+
+  /* ── Cards Grid ── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-100);
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+    border-color: var(--blue);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .card-active::before { background: var(--blue); }
+  .card-completed::before, .card-done::before { background: var(--green); }
+  .card-draft::before, .card-planning::before { background: var(--yellow); }
+  .card-on_hold::before, .card-blocked::before { background: var(--red); }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--gray-900);
+  }
+
+  .card-meta {
+    font-size: 13px;
+    color: var(--gray-500);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  /* ── Detail Panels ── */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .detail-box {
+    background: white;
+    border-radius: 10px;
+    padding: 16px 20px;
+    border: 1px solid var(--gray-100);
+  }
+
+  .detail-box .label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+  }
+
+  .detail-box .value { font-size: 16px; font-weight: 600; color: var(--gray-800); }
+
+  .detail-description {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 28px;
+    border: 1px solid var(--gray-100);
+    font-size: 15px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+
+  /* ── Section headings ── */
+  .section-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-heading .count {
+    background: var(--gray-100);
+    color: var(--gray-500);
+    font-size: 13px;
+    padding: 2px 10px;
+    border-radius: 12px;
+  }
+
+  /* ── Table ── */
+  .data-table {
+    width: 100%;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--gray-100);
+    box-shadow: var(--shadow);
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: 12px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-400);
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .data-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--gray-50);
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table tr:hover td { background: var(--gray-50); }
+
+  .data-table a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .data-table a:hover { text-decoration: underline; }
+
+  /* ── Criteria list ── */
+  .criteria-list {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid var(--gray-100);
+    margin-bottom: 28px;
+  }
+
+  .criteria-list h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+
+  .criteria-list li {
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--gray-600);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .criteria-list li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* ── Modal ── */
+  .modal-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+
+  .modal-backdrop.visible { opacity: 1; }
+
+  .modal {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.3);
+    transform: scale(.95);
+    transition: transform .2s;
+  }
+
+  .modal-backdrop.visible .modal { transform: scale(1); }
+
+  .modal h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .modal .form-group input, .modal .form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: var(--gray-50);
+    transition: border-color .2s;
+  }
+
+  .modal .form-group input:focus, .modal .form-group select:focus {
+    border-color: var(--blue);
+    background: white;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  .btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-600);
+    padding: 10px 20px;
+  }
+
+  .btn-secondary:hover { background: var(--gray-200); }
+
+  .btn-create {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    padding: 10px 24px;
+  }
+
+  .btn-create:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(29,78,216,.3); }
+
+  .btn-add {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    padding: 10px 20px;
+    font-size: 14px;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .btn-add:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(29,78,216,.3); }
+
+  .btn-danger {
+    background: var(--red);
+    color: white;
+    padding: 10px 20px;
+  }
+
+  .btn-danger:hover { background: #dc2626; }
+
+  .card-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity .2s;
+    z-index: 2;
+  }
+
+  .card:hover .card-actions { opacity: 1; }
+
+  .card-actions button {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    color: var(--gray-500);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all .15s;
+  }
+
+  .card-actions button:hover {
+    background: #fee2e2;
+    color: var(--red);
+    border-color: #fecaca;
+  }
+
+  /* ── Empty state ── */
+  .empty {
+    text-align: center;
+    padding: 48px;
+    color: var(--gray-400);
+    font-size: 15px;
+  }
+
+  /* ── Loading ── */
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    color: var(--gray-400);
+    font-size: 15px;
+  }
+
+  .loading::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gray-200);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    margin-left: 10px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Step indicator ── */
+  .steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 32px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 24px;
+    border: 1px solid var(--gray-100);
+    box-shadow: var(--shadow);
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    position: relative;
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--gray-200);
+    margin: 0 16px;
+  }
+
+  .step.active:not(:last-child)::after { background: var(--blue); }
+
+  .step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--gray-100);
+    color: var(--gray-400);
+    flex-shrink: 0;
+  }
+
+  .step.active .step-number { background: var(--blue); color: white; }
+  .step.done .step-number { background: var(--green); color: white; }
+
+  .step-label { font-size: 13px; font-weight: 600; color: var(--gray-400); white-space: nowrap; }
+  .step.active .step-label { color: var(--gray-900); }
+  .step.done .step-label { color: var(--green); }
+</style>
+</head>
+<body>
+
+<!-- ═══════ LOGIN ═══════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <h1>ALL THINGS</h1>
+    <p class="subtitle">Federal Project Management Platform</p>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="username" value="MM" autocomplete="off" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" value="password" />
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()">Sign In</button>
+    <p class="error-msg" id="login-error">Invalid credentials</p>
+    <div class="login-hint">
+      <p>Pre-filled with default admin: <code>MM</code> / <code>password</code></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ APP ═══════ -->
+<div id="app-screen">
+  <div class="topbar">
+    <div class="topbar-brand">ALL THINGS</div>
+    <div class="topbar-user">
+      <span id="user-info"></span>
+      <button onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="steps" id="steps">
+      <div class="step active" data-step="projects">
+        <div class="step-number">1</div>
+        <div class="step-label">Projects</div>
+      </div>
+      <div class="step" data-step="initiatives">
+        <div class="step-number">2</div>
+        <div class="step-label">Initiatives</div>
+      </div>
+      <div class="step" data-step="epics">
+        <div class="step-number">3</div>
+        <div class="step-label">Epics</div>
+      </div>
+      <div class="step" data-step="stories">
+        <div class="step-number">4</div>
+        <div class="step-label">Stories</div>
+      </div>
+      <div class="step" data-step="tasks">
+        <div class="step-number">5</div>
+        <div class="step-label">Tasks</div>
+      </div>
+    </div>
+    <div id="breadcrumbs" class="breadcrumbs"></div>
+    <div id="content"></div>
+  </div>
+</div>
+
+<script>
+let TOKEN = null;
+let USER = null;
+const NAV = []; // stack: [{type, id, label}]
+
+const API = '/api';
+const STEP_ORDER = ['projects','initiatives','epics','stories','tasks'];
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (TOKEN) headers['Authorization'] = `Bearer ${TOKEN}`;
+  const res = await fetch(API + path, { ...opts, headers });
+  if (res.status === 204) return null;
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+function badge(status) {
+  if (!status) return '';
+  const label = status.replace(/_/g, ' ');
+  return `<span class="badge badge-${status}">${label}</span>`;
+}
+
+function updateSteps(current) {
+  const idx = STEP_ORDER.indexOf(current);
+  document.querySelectorAll('.step').forEach((el, i) => {
+    el.className = 'step' + (i < idx ? ' done active' : i === idx ? ' active' : '');
+  });
+}
+
+function renderBreadcrumbs() {
+  const bc = document.getElementById('breadcrumbs');
+  if (NAV.length === 0) { bc.innerHTML = ''; return; }
+  let html = `<a onclick="navigateTo('projects')">Dashboard</a>`;
+  NAV.forEach((item, i) => {
+    html += `<span class="sep">/</span>`;
+    if (i < NAV.length - 1) {
+      html += `<a onclick="navigateBack(${i})">${item.label}</a>`;
+    } else {
+      html += `<span class="current">${item.label}</span>`;
+    }
+  });
+  bc.innerHTML = html;
+}
+
+function navigateBack(idx) {
+  NAV.splice(idx + 1);
+  const item = NAV[idx];
+  if (item.type === 'project') loadProject(item.id, item.label, true);
+  else if (item.type === 'initiative') loadInitiative(item.id, item.label, true);
+  else if (item.type === 'epic') loadEpic(item.id, item.label, true);
+  else if (item.type === 'story') loadStory(item.id, item.label, true);
+}
+
+function navigateTo(page) {
+  if (page === 'projects') { NAV.length = 0; loadProjects(); }
+}
+
+// ── Login ──
+async function doLogin() {
+  const u = document.getElementById('username').value;
+  const p = document.getElementById('password').value;
+  try {
+    const data = await api('/auth/login', { method: 'POST', body: JSON.stringify({ username: u, password: p }) });
+    TOKEN = data.access_token;
+    USER = await api('/auth/me');
+    document.getElementById('user-info').textContent = `${USER.name} (${USER.role})`;
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app-screen').style.display = 'block';
+    loadProjects();
+  } catch(e) {
+    const el = document.getElementById('login-error');
+    el.textContent = e.message;
+    el.style.display = 'block';
+  }
+}
+
+function doLogout() {
+  TOKEN = null; USER = null; NAV.length = 0;
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app-screen').style.display = 'none';
+}
+
+// ── Projects ──
+async function loadProjects() {
+  updateSteps('projects');
+  NAV.length = 0;
+  renderBreadcrumbs();
+  const el = document.getElementById('content');
+  el.innerHTML = '<div class="loading">Loading projects</div>';
+  const data = await api('/projects?size=50');
+  if (data.items.length === 0) { el.innerHTML = '<div class="empty">No projects yet. Run the seed script to add sample data.</div>'; return; }
+  let html = `<div class="page-header"><h2>Projects</h2><span class="badge badge-active">${data.total} total</span><button class="btn btn-add" onclick="showCreateProjectModal()">+ New Project</button></div><div class="card-grid">`;
+  data.items.forEach(p => {
+    html += `
+      <div class="card card-${p.status}" onclick="loadProject('${p.id}', '${escAttr(p.name)}')">
+        <div class="card-actions">
+          <button title="Delete project" onclick="event.stopPropagation(); deleteProject('${p.id}', '${escAttr(p.name)}')">&#x2715;</button>
+        </div>
+        <div class="card-title">${esc(p.name)}</div>
+        <div class="card-meta">
+          ${p.agency ? `<span>Agency: ${esc(p.agency)}</span>` : ''}
+          ${p.contract_number ? `<span>Contract: ${esc(p.contract_number)}</span>` : ''}
+        </div>
+        <div class="card-footer">${badge(p.status)}<span style="font-size:12px;color:var(--gray-400)">Click to explore →</span></div>
+      </div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+// ── Project Detail ──
+async function loadProject(id, name, skipNav) {
+  updateSteps('initiatives');
+  if (!skipNav) { NAV.push({ type: 'project', id, label: name }); }
+  renderBreadcrumbs();
+  const el = document.getElementById('content');
+  el.innerHTML = '<div class="loading">Loading project</div>';
+  const [project, inits, sprints] = await Promise.all([
+    api(`/projects/${id}`),
+    api(`/projects/${id}/initiatives?size=50`),
+    api(`/projects/${id}/sprints?size=50`),
+  ]);
+  let html = `
+    <button class="btn btn-back" onclick="loadProjects()">← Back to Projects</button>
+    <div class="page-header" style="margin-top:16px"><h2>${esc(project.name)}</h2>${badge(project.status)}</div>
+    <div class="detail-grid">
+      <div class="detail-box"><div class="label">Agency</div><div class="value">${esc(project.agency || '—')}</div></div>
+      <div class="detail-box"><div class="label">Contract</div><div class="value">${esc(project.contract_number || '—')}</div></div>
+      <div class="detail-box"><div class="label">Initiatives</div><div class="value">${inits.total}</div></div>
+      <div class="detail-box"><div class="label">Sprints</div><div class="value">${sprints.total}</div></div>
+    </div>
+    <div class="section-heading">Initiatives <span class="count">${inits.total}</span><button class="btn btn-add" style="margin-left:auto;font-size:13px;padding:6px 14px" onclick="showCreateInitiativeModal('${id}')">+ New Initiative</button></div>`;
+  if (inits.items.length === 0) { html += '<div class="empty">No initiatives yet. Click "+ New Initiative" to add one.</div>'; }
+  else {
+    html += '<div class="card-grid">';
+    inits.items.forEach(i => {
+      html += `
+        <div class="card card-${i.status}" onclick="loadInitiative('${i.id}', '${escAttr(i.title)}')">
+          <div class="card-actions">
+            <button title="Delete initiative" onclick="event.stopPropagation(); deleteInitiative('${i.id}', '${escAttr(i.title)}', '${id}', '${escAttr(name)}')">&#x2715;</button>
+          </div>
+          <div class="card-title">${esc(i.title)}</div>
+          <div class="card-meta">
+            ${i.description ? `<span>${esc(i.description.substring(0, 80))}${i.description.length > 80 ? '…' : ''}</span>` : ''}
+            ${i.start_date ? `<span>${i.start_date} → ${i.target_date || '?'}</span>` : ''}
+          </div>
+          <div class="card-footer">${badge(i.status)}<span style="font-size:12px;color:var(--gray-400)">→</span></div>
+        </div>`;
+    });
+    html += '</div>';
+  }
+  if (sprints.items.length > 0) {
+    html += `<div class="section-heading" style="margin-top:32px">Sprints <span class="count">${sprints.total}</span></div>
+      <table class="data-table"><thead><tr><th>Name</th><th>Status</th><th>Dates</th><th>Points</th></tr></thead><tbody>`;
+    sprints.items.forEach(s => {
+      html += `<tr><td><strong>${esc(s.name)}</strong>${s.goal ? `<br><span style="color:var(--gray-400);font-size:12px">${esc(s.goal)}</span>` : ''}</td>
+        <td>${badge(s.status)}</td>
+        <td style="font-size:13px;color:var(--gray-500)">${s.start_date || '?'} → ${s.end_date || '?'}</td>
+        <td><strong>${s.completed_points ?? 0}</strong> / ${s.planned_points ?? 0}</td></tr>`;
+    });
+    html += '</tbody></table>';
+  }
+  el.innerHTML = html;
+}
+
+// ── Initiative Detail ──
+async function loadInitiative(id, name, skipNav) {
+  updateSteps('epics');
+  if (!skipNav) { NAV.push({ type: 'initiative', id, label: name }); }
+  renderBreadcrumbs();
+  const el = document.getElementById('content');
+  el.innerHTML = '<div class="loading">Loading initiative</div>';
+  const [init, epics] = await Promise.all([
+    api(`/initiatives/${id}`),
+    api(`/initiatives/${id}/epics?size=50`),
+  ]);
+  let html = `
+    <button class="btn btn-back" onclick="navigateBack(${NAV.length - 2})">← Back</button>
+    <div class="page-header" style="margin-top:16px"><h2>${esc(init.title)}</h2>${badge(init.status)}</div>`;
+  if (init.description) html += `<div class="detail-description">${esc(init.description)}</div>`;
+  html += `<div class="detail-grid">
+    ${init.start_date ? `<div class="detail-box"><div class="label">Start Date</div><div class="value">${init.start_date}</div></div>` : ''}
+    ${init.target_date ? `<div class="detail-box"><div class="label">Target Date</div><div class="value">${init.target_date}</div></div>` : ''}
+    <div class="detail-box"><div class="label">Epics</div><div class="value">${epics.total}</div></div>
+  </div>
+  <div class="section-heading">Epics <span class="count">${epics.total}</span><button class="btn btn-add" style="margin-left:auto;font-size:13px;padding:6px 14px" onclick="showCreateEpicModal('${id}')">+ New Epic</button></div>`;
+  if (epics.items.length === 0) { html += '<div class="empty">No epics yet. Click "+ New Epic" to add one.</div>'; }
+  else {
+    html += '<div class="card-grid">';
+    epics.items.forEach(e => {
+      html += `
+        <div class="card card-${e.status}" onclick="loadEpic('${e.id}', '${escAttr(e.title)}')">
+          <div class="card-actions">
+            <button title="Delete epic" onclick="event.stopPropagation(); deleteEpic('${e.id}', '${escAttr(e.title)}', '${id}', '${escAttr(name)}')">&#x2715;</button>
+          </div>
+          <div class="card-title">${esc(e.title)}</div>
+          <div class="card-meta">${e.description ? `<span>${esc(e.description.substring(0, 80))}</span>` : ''}</div>
+          <div class="card-footer">${badge(e.status)}<span style="font-size:12px;color:var(--gray-400)">→</span></div>
+        </div>`;
+    });
+    html += '</div>';
+  }
+  el.innerHTML = html;
+}
+
+// ── Epic Detail ──
+async function loadEpic(id, name, skipNav) {
+  updateSteps('stories');
+  if (!skipNav) { NAV.push({ type: 'epic', id, label: name }); }
+  renderBreadcrumbs();
+  const el = document.getElementById('content');
+  el.innerHTML = '<div class="loading">Loading epic</div>';
+  const [epic, stories] = await Promise.all([
+    api(`/epics/${id}`),
+    api(`/epics/${id}/stories?size=50`),
+  ]);
+  let html = `
+    <button class="btn btn-back" onclick="navigateBack(${NAV.length - 2})">← Back</button>
+    <div class="page-header" style="margin-top:16px"><h2>${esc(epic.title)}</h2>${badge(epic.status)}</div>`;
+  if (epic.description) html += `<div class="detail-description">${esc(epic.description)}</div>`;
+  if (epic.acceptance_criteria && epic.acceptance_criteria.length > 0) {
+    html += `<div class="criteria-list"><h3>Acceptance Criteria</h3><ul>${epic.acceptance_criteria.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
+  }
+  html += `<div class="section-heading">Stories <span class="count">${stories.total}</span><button class="btn btn-add" style="margin-left:auto;font-size:13px;padding:6px 14px" onclick="showCreateStoryModal('${id}')">+ New Story</button></div>`;
+  if (stories.items.length === 0) { html += '<div class="empty">No stories yet. Click "+ New Story" to add one.</div>'; }
+  else {
+    html += `<table class="data-table"><thead><tr><th>Title</th><th>Status</th><th>Priority</th><th>Points</th><th></th></tr></thead><tbody>`;
+    stories.items.forEach(s => {
+      html += `<tr>
+        <td><a onclick="loadStory('${s.id}', '${escAttr(s.title)}')">${esc(s.title)}</a></td>
+        <td>${badge(s.status)}</td>
+        <td>${badge(s.priority)}</td>
+        <td style="font-weight:600">${s.story_points ?? '—'}</td>
+        <td><button class="btn btn-secondary" style="padding:4px 10px;font-size:12px;color:var(--red)" onclick="deleteStory('${s.id}', '${escAttr(s.title)}', '${id}', '${escAttr(name)}')">Delete</button></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+  }
+  el.innerHTML = html;
+}
+
+// ── Story Detail ──
+async function loadStory(id, name, skipNav) {
+  updateSteps('tasks');
+  if (!skipNav) { NAV.push({ type: 'story', id, label: name }); }
+  renderBreadcrumbs();
+  const el = document.getElementById('content');
+  el.innerHTML = '<div class="loading">Loading story</div>';
+  const [story, tasks] = await Promise.all([
+    api(`/stories/${id}`),
+    api(`/stories/${id}/tasks?size=50`),
+  ]);
+  let html = `
+    <button class="btn btn-back" onclick="navigateBack(${NAV.length - 2})">← Back</button>
+    <div class="page-header" style="margin-top:16px"><h2>${esc(story.title)}</h2>${badge(story.status)} ${badge(story.priority)}</div>`;
+  if (story.description) html += `<div class="detail-description">${esc(story.description)}</div>`;
+  html += `<div class="detail-grid">
+    <div class="detail-box"><div class="label">Story Points</div><div class="value" style="font-size:24px">${story.story_points ?? '—'}</div></div>
+    <div class="detail-box"><div class="label">Status</div><div class="value">${badge(story.status)}</div></div>
+    <div class="detail-box"><div class="label">Priority</div><div class="value">${badge(story.priority)}</div></div>
+  </div>`;
+  if (story.acceptance_criteria && story.acceptance_criteria.length > 0) {
+    html += `<div class="criteria-list"><h3>Acceptance Criteria</h3><ul>${story.acceptance_criteria.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
+  }
+  html += `<div class="section-heading">Tasks <span class="count">${tasks.total}</span><button class="btn btn-add" style="margin-left:auto;font-size:13px;padding:6px 14px" onclick="showCreateTaskModal('${id}')">+ New Task</button></div>`;
+  if (tasks.items.length === 0) { html += '<div class="empty">No tasks yet. Click "+ New Task" to add one.</div>'; }
+  else {
+    html += `<table class="data-table"><thead><tr><th>Title</th><th>Status</th><th>Est. Hours</th><th>Actual Hours</th><th></th></tr></thead><tbody>`;
+    tasks.items.forEach(t => {
+      html += `<tr>
+        <td><strong>${esc(t.title)}</strong>${t.description ? `<br><span style="color:var(--gray-400);font-size:12px">${esc(t.description)}</span>` : ''}</td>
+        <td>${badge(t.status)}</td>
+        <td>${t.estimated_hours ?? '—'}</td>
+        <td>${t.actual_hours ?? '—'}</td>
+        <td><button class="btn btn-secondary" style="padding:4px 10px;font-size:12px;color:var(--red)" onclick="deleteTask('${t.id}', '${escAttr(t.title)}', '${id}', '${escAttr(name)}')">Delete</button></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+  }
+  el.innerHTML = html;
+}
+
+function esc(s) { if (!s) return ''; const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function escAttr(s) { if (!s) return ''; return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+
+// ── Create Project Modal ──
+function showCreateProjectModal() {
+  const modal = document.getElementById('create-project-modal');
+  modal.style.display = 'flex';
+  requestAnimationFrame(() => modal.classList.add('visible'));
+  document.getElementById('cp-name').value = '';
+  document.getElementById('cp-agency').value = '';
+  document.getElementById('cp-contract').value = '';
+  document.getElementById('cp-name').focus();
+}
+
+function hideCreateProjectModal() {
+  const modal = document.getElementById('create-project-modal');
+  modal.classList.remove('visible');
+  setTimeout(() => modal.style.display = 'none', 200);
+}
+
+async function createProject() {
+  const name = document.getElementById('cp-name').value.trim();
+  if (!name) { document.getElementById('cp-name').style.borderColor = 'var(--red)'; return; }
+  const body = {
+    name,
+    agency: document.getElementById('cp-agency').value.trim() || null,
+    contract_number: document.getElementById('cp-contract').value.trim() || null,
+    status: 'active',
+  };
+  try {
+    await api('/projects', { method: 'POST', body: JSON.stringify(body) });
+    hideCreateProjectModal();
+    loadProjects();
+  } catch(e) {
+    alert('Error creating project: ' + e.message);
+  }
+}
+
+async function deleteProject(id, name) {
+  if (!confirm(`Delete project "${name}"?\n\nThis will permanently remove the project and all its data.`)) return;
+  try {
+    await api(`/projects/${id}`, { method: 'DELETE' });
+    loadProjects();
+  } catch(e) {
+    alert('Error deleting project: ' + e.message);
+  }
+}
+
+// ── Create Initiative Modal ──
+let _initProjectId = null;
+let _initProjectName = null;
+
+function showCreateInitiativeModal(projectId) {
+  _initProjectId = projectId;
+  const navItem = NAV.find(n => n.type === 'project');
+  _initProjectName = navItem ? navItem.label : '';
+  const modal = document.getElementById('create-initiative-modal');
+  modal.style.display = 'flex';
+  requestAnimationFrame(() => modal.classList.add('visible'));
+  document.getElementById('ci-title').value = '';
+  document.getElementById('ci-description').value = '';
+  document.getElementById('ci-title').focus();
+}
+
+function hideCreateInitiativeModal() {
+  const modal = document.getElementById('create-initiative-modal');
+  modal.classList.remove('visible');
+  setTimeout(() => modal.style.display = 'none', 200);
+}
+
+async function createInitiative() {
+  const title = document.getElementById('ci-title').value.trim();
+  if (!title) { document.getElementById('ci-title').style.borderColor = 'var(--red)'; return; }
+  const body = {
+    title,
+    description: document.getElementById('ci-description').value.trim() || null,
+    status: 'draft',
+  };
+  try {
+    await api(`/projects/${_initProjectId}/initiatives`, { method: 'POST', body: JSON.stringify(body) });
+    hideCreateInitiativeModal();
+    loadProject(_initProjectId, _initProjectName, true);
+  } catch(e) {
+    alert('Error creating initiative: ' + e.message);
+  }
+}
+
+async function deleteInitiative(id, name, projectId, projectName) {
+  if (!confirm(`Delete initiative "${name}"?\n\nThis will permanently remove the initiative and all its epics, stories, and tasks.`)) return;
+  try {
+    await api(`/initiatives/${id}`, { method: 'DELETE' });
+    loadProject(projectId, projectName, true);
+  } catch(e) {
+    alert('Error deleting initiative: ' + e.message);
+  }
+}
+
+// ── Create Epic Modal ──
+let _epicInitiativeId = null;
+let _epicInitiativeName = null;
+
+function showCreateEpicModal(initiativeId) {
+  _epicInitiativeId = initiativeId;
+  const navItem = NAV.find(n => n.type === 'initiative');
+  _epicInitiativeName = navItem ? navItem.label : '';
+  const modal = document.getElementById('create-epic-modal');
+  modal.style.display = 'flex';
+  requestAnimationFrame(() => modal.classList.add('visible'));
+  document.getElementById('ce-title').value = '';
+  document.getElementById('ce-description').value = '';
+  document.getElementById('ce-title').focus();
+}
+
+function hideCreateEpicModal() {
+  const modal = document.getElementById('create-epic-modal');
+  modal.classList.remove('visible');
+  setTimeout(() => modal.style.display = 'none', 200);
+}
+
+async function createEpic() {
+  const title = document.getElementById('ce-title').value.trim();
+  if (!title) { document.getElementById('ce-title').style.borderColor = 'var(--red)'; return; }
+  const body = {
+    title,
+    description: document.getElementById('ce-description').value.trim() || null,
+    status: 'draft',
+  };
+  try {
+    await api(`/initiatives/${_epicInitiativeId}/epics`, { method: 'POST', body: JSON.stringify(body) });
+    hideCreateEpicModal();
+    loadInitiative(_epicInitiativeId, _epicInitiativeName, true);
+  } catch(e) {
+    alert('Error creating epic: ' + e.message);
+  }
+}
+
+async function deleteEpic(id, name, initiativeId, initiativeName) {
+  if (!confirm(`Delete epic "${name}"?\n\nThis will remove the epic and all its stories and tasks.`)) return;
+  try {
+    await api(`/epics/${id}`, { method: 'DELETE' });
+    loadInitiative(initiativeId, initiativeName, true);
+  } catch(e) {
+    alert('Error deleting epic: ' + e.message);
+  }
+}
+
+// ── Create Story Modal ──
+let _storyEpicId = null;
+let _storyEpicName = null;
+
+function showCreateStoryModal(epicId) {
+  _storyEpicId = epicId;
+  const navItem = NAV.find(n => n.type === 'epic');
+  _storyEpicName = navItem ? navItem.label : '';
+  const modal = document.getElementById('create-story-modal');
+  modal.style.display = 'flex';
+  requestAnimationFrame(() => modal.classList.add('visible'));
+  document.getElementById('cs-title').value = '';
+  document.getElementById('cs-description').value = '';
+  document.getElementById('cs-points').value = '';
+  document.getElementById('cs-priority').value = 'medium';
+  document.getElementById('cs-title').focus();
+}
+
+function hideCreateStoryModal() {
+  const modal = document.getElementById('create-story-modal');
+  modal.classList.remove('visible');
+  setTimeout(() => modal.style.display = 'none', 200);
+}
+
+async function createStory() {
+  const title = document.getElementById('cs-title').value.trim();
+  if (!title) { document.getElementById('cs-title').style.borderColor = 'var(--red)'; return; }
+  const points = document.getElementById('cs-points').value.trim();
+  const body = {
+    title,
+    description: document.getElementById('cs-description').value.trim() || null,
+    priority: document.getElementById('cs-priority').value,
+    story_points: points ? parseInt(points) : null,
+    status: 'backlog',
+  };
+  try {
+    await api(`/epics/${_storyEpicId}/stories`, { method: 'POST', body: JSON.stringify(body) });
+    hideCreateStoryModal();
+    loadEpic(_storyEpicId, _storyEpicName, true);
+  } catch(e) {
+    alert('Error creating story: ' + e.message);
+  }
+}
+
+async function deleteStory(id, name, epicId, epicName) {
+  if (!confirm(`Delete story "${name}"?\n\nThis will remove the story and all its tasks.`)) return;
+  try {
+    await api(`/stories/${id}`, { method: 'DELETE' });
+    loadEpic(epicId, epicName, true);
+  } catch(e) {
+    alert('Error deleting story: ' + e.message);
+  }
+}
+
+// ── Create Task Modal ──
+let _taskStoryId = null;
+let _taskStoryName = null;
+
+function showCreateTaskModal(storyId) {
+  _taskStoryId = storyId;
+  const navItem = NAV.find(n => n.type === 'story');
+  _taskStoryName = navItem ? navItem.label : '';
+  const modal = document.getElementById('create-task-modal');
+  modal.style.display = 'flex';
+  requestAnimationFrame(() => modal.classList.add('visible'));
+  document.getElementById('ct-title').value = '';
+  document.getElementById('ct-description').value = '';
+  document.getElementById('ct-hours').value = '';
+  document.getElementById('ct-title').focus();
+}
+
+function hideCreateTaskModal() {
+  const modal = document.getElementById('create-task-modal');
+  modal.classList.remove('visible');
+  setTimeout(() => modal.style.display = 'none', 200);
+}
+
+async function createTask() {
+  const title = document.getElementById('ct-title').value.trim();
+  if (!title) { document.getElementById('ct-title').style.borderColor = 'var(--red)'; return; }
+  const hours = document.getElementById('ct-hours').value.trim();
+  const body = {
+    title,
+    description: document.getElementById('ct-description').value.trim() || null,
+    estimated_hours: hours ? parseFloat(hours) : null,
+    status: 'todo',
+  };
+  try {
+    await api(`/stories/${_taskStoryId}/tasks`, { method: 'POST', body: JSON.stringify(body) });
+    hideCreateTaskModal();
+    loadStory(_taskStoryId, _taskStoryName, true);
+  } catch(e) {
+    alert('Error creating task: ' + e.message);
+  }
+}
+
+async function deleteTask(id, name, storyId, storyName) {
+  if (!confirm(`Delete task "${name}"?`)) return;
+  try {
+    await api(`/tasks/${id}`, { method: 'DELETE' });
+    loadStory(storyId, storyName, true);
+  } catch(e) {
+    alert('Error deleting task: ' + e.message);
+  }
+}
+
+// Enter key to login
+document.getElementById('password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+
+<!-- ═══════ Create Project Modal ═══════ -->
+<div id="create-project-modal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)hideCreateProjectModal()">
+  <div class="modal">
+    <h3>New Project</h3>
+    <div class="form-group">
+      <label>Project Name *</label>
+      <input type="text" id="cp-name" placeholder="e.g. Agency Gamma" />
+    </div>
+    <div class="form-group">
+      <label>Agency</label>
+      <input type="text" id="cp-agency" placeholder="e.g. DoD, DHS, VA" />
+    </div>
+    <div class="form-group">
+      <label>Contract Number</label>
+      <input type="text" id="cp-contract" placeholder="e.g. FA8702-24-C-0001" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="hideCreateProjectModal()">Cancel</button>
+      <button class="btn btn-create" onclick="createProject()">Create Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ Create Initiative Modal ═══════ -->
+<div id="create-initiative-modal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)hideCreateInitiativeModal()">
+  <div class="modal">
+    <h3>New Initiative</h3>
+    <div class="form-group">
+      <label>Title *</label>
+      <input type="text" id="ci-title" placeholder="e.g. Enterprise Data Management" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" id="ci-description" placeholder="Brief description" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="hideCreateInitiativeModal()">Cancel</button>
+      <button class="btn btn-create" onclick="createInitiative()">Create Initiative</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ Create Epic Modal ═══════ -->
+<div id="create-epic-modal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)hideCreateEpicModal()">
+  <div class="modal">
+    <h3>New Epic</h3>
+    <div class="form-group">
+      <label>Title *</label>
+      <input type="text" id="ce-title" placeholder="e.g. IAM for Platform Alpha" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" id="ce-description" placeholder="Brief description" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="hideCreateEpicModal()">Cancel</button>
+      <button class="btn btn-create" onclick="createEpic()">Create Epic</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ Create Story Modal ═══════ -->
+<div id="create-story-modal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)hideCreateStoryModal()">
+  <div class="modal">
+    <h3>New Story</h3>
+    <div class="form-group">
+      <label>Title *</label>
+      <input type="text" id="cs-title" placeholder="e.g. Configure SSO with enterprise IdP" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" id="cs-description" placeholder="Brief description" />
+    </div>
+    <div class="form-group">
+      <label>Priority</label>
+      <select id="cs-priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+        <option value="critical">Critical</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Story Points</label>
+      <input type="number" id="cs-points" placeholder="e.g. 5" min="0" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="hideCreateStoryModal()">Cancel</button>
+      <button class="btn btn-create" onclick="createStory()">Create Story</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ Create Task Modal ═══════ -->
+<div id="create-task-modal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)hideCreateTaskModal()">
+  <div class="modal">
+    <h3>New Task</h3>
+    <div class="form-group">
+      <label>Title *</label>
+      <input type="text" id="ct-title" placeholder="e.g. Research IdP SAML config" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" id="ct-description" placeholder="Brief description" />
+    </div>
+    <div class="form-group">
+      <label>Estimated Hours</label>
+      <input type="number" id="ct-hours" placeholder="e.g. 4" min="0" step="0.5" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="hideCreateTaskModal()">Cancel</button>
+      <button class="btn btn-create" onclick="createTask()">Create Task</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+[project]
+name = "mat-cli"
+version = "0.1.0"
+description = "CLI for ALL THINGS project management platform"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+    "requests>=2.32.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.scripts]
+mat = "mat.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.backends"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mat"]
