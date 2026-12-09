@@ -1,9 +1,8 @@
-from typing import Optional
 
 import typer
 
 from mat.client import get_client
-from mat.output import render_table, render_detail, success
+from mat.output import render_detail, render_table, success
 
 task_app = typer.Typer(help="Task management")
 
@@ -28,8 +27,8 @@ def show_task(task_id: str):
 def create_task(
     story_id: str = typer.Option(..., "--story", "-s"),
     title: str = typer.Option(..., prompt=True),
-    description: Optional[str] = typer.Option(None),
-    estimated_hours: Optional[float] = typer.Option(None, "--hours"),
+    description: str | None = typer.Option(None),
+    estimated_hours: float | None = typer.Option(None, "--hours"),
 ):
     """Create a task."""
     body = {"title": title}
@@ -44,9 +43,9 @@ def create_task(
 @task_app.command("update")
 def update_task(
     task_id: str,
-    title: Optional[str] = typer.Option(None),
-    status: Optional[str] = typer.Option(None),
-    actual_hours: Optional[float] = typer.Option(None, "--actual-hours"),
+    title: str | None = typer.Option(None),
+    status: str | None = typer.Option(None),
+    actual_hours: float | None = typer.Option(None, "--actual-hours"),
 ):
     """Update a task."""
     body = {}

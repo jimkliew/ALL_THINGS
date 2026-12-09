@@ -1,9 +1,8 @@
-from typing import Optional
 
 import typer
 
 from mat.client import get_client
-from mat.output import render_table, render_detail, success
+from mat.output import render_detail, render_table, success
 
 story_app = typer.Typer(help="Story management")
 
@@ -28,8 +27,8 @@ def show_story(story_id: str):
 def create_story(
     epic_id: str = typer.Option(..., "--epic", "-e"),
     title: str = typer.Option(..., prompt=True),
-    description: Optional[str] = typer.Option(None),
-    story_points: Optional[int] = typer.Option(None, "--points"),
+    description: str | None = typer.Option(None),
+    story_points: int | None = typer.Option(None, "--points"),
     priority: str = typer.Option("medium"),
 ):
     """Create a story."""
@@ -45,10 +44,10 @@ def create_story(
 @story_app.command("update")
 def update_story(
     story_id: str,
-    title: Optional[str] = typer.Option(None),
-    status: Optional[str] = typer.Option(None),
-    priority: Optional[str] = typer.Option(None),
-    story_points: Optional[int] = typer.Option(None, "--points"),
+    title: str | None = typer.Option(None),
+    status: str | None = typer.Option(None),
+    priority: str | None = typer.Option(None),
+    story_points: int | None = typer.Option(None, "--points"),
 ):
     """Update a story."""
     body = {}

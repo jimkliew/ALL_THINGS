@@ -5,12 +5,27 @@ from datetime import date, timedelta
 from sqlalchemy import select
 
 from app.core.database import async_session, engine
-from app.services.auth_service import set_password
 from app.models import (
-    Base, User, UserRole, Project, ProjectStatus, Initiative, InitiativeStatus,
-    Epic, EpicStatus, Story, StoryStatus, StoryPriority, Task, TaskStatus,
-    Sprint, SprintStatus, SprintStory, UserProjectAssignment,
+    Base,
+    Epic,
+    EpicStatus,
+    Initiative,
+    InitiativeStatus,
+    Project,
+    ProjectStatus,
+    Sprint,
+    SprintStatus,
+    SprintStory,
+    Story,
+    StoryPriority,
+    StoryStatus,
+    Task,
+    TaskStatus,
+    User,
+    UserProjectAssignment,
+    UserRole,
 )
+from app.services.auth_service import set_password
 
 
 async def seed():

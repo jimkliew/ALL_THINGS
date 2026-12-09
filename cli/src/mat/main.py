@@ -12,12 +12,12 @@ app.add_typer(auth_app, name="auth")
 
 
 def register_commands():
-    from mat.commands.project import project_app
-    from mat.commands.initiative import initiative_app
     from mat.commands.epic import epic_app
+    from mat.commands.initiative import initiative_app
+    from mat.commands.project import project_app
+    from mat.commands.sprint import sprint_app
     from mat.commands.story import story_app
     from mat.commands.task import task_app
-    from mat.commands.sprint import sprint_app
 
     app.add_typer(project_app, name="project")
     app.add_typer(initiative_app, name="initiative")

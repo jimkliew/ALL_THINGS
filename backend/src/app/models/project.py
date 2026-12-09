@@ -1,9 +1,9 @@
-from sqlalchemy import String, Enum, ForeignKey
-from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column, relationship
 import enum
 
-from app.models.base import Base, UUIDMixin, TimestampMixin
+from sqlalchemy import Enum, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base import Base, TimestampMixin, UUIDMixin
 
 
 class ProjectStatus(str, enum.Enum):

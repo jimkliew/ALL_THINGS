@@ -4,7 +4,6 @@ import requests
 
 from mat.config import get_api_url, load_token
 
-
 REQUEST_TIMEOUT = 30  # seconds
 
 

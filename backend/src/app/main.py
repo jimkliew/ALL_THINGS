@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse
 
 from app.core.database import async_session, engine
 from app.models import Base
-from app.routers import auth, projects, initiatives, epics, stories, tasks, sprints
+from app.routers import auth, epics, initiatives, projects, sprints, stories, tasks
 
 
 @asynccontextmanager

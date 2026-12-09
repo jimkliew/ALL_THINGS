@@ -1,9 +1,8 @@
-from typing import Optional
 
 import typer
 
 from mat.client import get_client
-from mat.output import render_table, render_detail, success
+from mat.output import render_detail, render_table, success
 
 sprint_app = typer.Typer(help="Sprint management")
 
@@ -28,9 +27,9 @@ def show_sprint(sprint_id: str):
 def create_sprint(
     project_id: str = typer.Option(..., "--project", "-p"),
     name: str = typer.Option(..., prompt=True),
-    goal: Optional[str] = typer.Option(None),
-    start_date: Optional[str] = typer.Option(None),
-    end_date: Optional[str] = typer.Option(None),
+    goal: str | None = typer.Option(None),
+    start_date: str | None = typer.Option(None),
+    end_date: str | None = typer.Option(None),
 ):
     """Create a sprint."""
     body = {"name": name}
@@ -47,8 +46,8 @@ def create_sprint(
 @sprint_app.command("update")
 def update_sprint(
     sprint_id: str,
-    name: Optional[str] = typer.Option(None),
-    status: Optional[str] = typer.Option(None),
+    name: str | None = typer.Option(None),
+    status: str | None = typer.Option(None),
 ):
     """Update a sprint."""
     body = {}

@@ -1,10 +1,9 @@
 import uuid
 from datetime import datetime
-from typing import Any
 
 from pydantic import BaseModel
 
-from app.models.story import StoryStatus, StoryPriority
+from app.models.story import StoryPriority, StoryStatus
 
 
 class StoryCreate(BaseModel):

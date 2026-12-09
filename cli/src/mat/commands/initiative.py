@@ -1,9 +1,8 @@
-from typing import Optional
 
 import typer
 
 from mat.client import get_client
-from mat.output import render_table, render_detail, success
+from mat.output import render_detail, render_table, success
 
 initiative_app = typer.Typer(help="Initiative management")
 
@@ -28,7 +27,7 @@ def show_initiative(initiative_id: str):
 def create_initiative(
     project_id: str = typer.Option(..., "--project", "-p"),
     title: str = typer.Option(..., prompt=True),
-    description: Optional[str] = typer.Option(None),
+    description: str | None = typer.Option(None),
 ):
     """Create an initiative."""
     body = {"title": title}
@@ -41,8 +40,8 @@ def create_initiative(
 @initiative_app.command("update")
 def update_initiative(
     initiative_id: str,
-    title: Optional[str] = typer.Option(None),
-    status: Optional[str] = typer.Option(None),
+    title: str | None = typer.Option(None),
+    status: str | None = typer.Option(None),
 ):
     """Update an initiative."""
     body = {}
