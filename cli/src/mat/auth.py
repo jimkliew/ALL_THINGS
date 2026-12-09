@@ -1,8 +1,8 @@
 import typer
 
 from mat.client import get_client
-from mat.config import save_token, clear_token
-from mat.output import success, console
+from mat.config import clear_token, save_token
+from mat.output import console, success
 
 auth_app = typer.Typer(help="Authentication commands")
 

@@ -1,9 +1,8 @@
-from typing import Optional
 
 import typer
 
 from mat.client import get_client
-from mat.output import render_table, render_detail, success
+from mat.output import render_detail, render_table, success
 
 epic_app = typer.Typer(help="Epic management")
 
@@ -28,7 +27,7 @@ def show_epic(epic_id: str):
 def create_epic(
     initiative_id: str = typer.Option(..., "--initiative", "-i"),
     title: str = typer.Option(..., prompt=True),
-    description: Optional[str] = typer.Option(None),
+    description: str | None = typer.Option(None),
 ):
     """Create an epic."""
     body = {"title": title}
@@ -41,8 +40,8 @@ def create_epic(
 @epic_app.command("update")
 def update_epic(
     epic_id: str,
-    title: Optional[str] = typer.Option(None),
-    status: Optional[str] = typer.Option(None),
+    title: str | None = typer.Option(None),
+    status: str | None = typer.Option(None),
 ):
     """Update an epic."""
     body = {}

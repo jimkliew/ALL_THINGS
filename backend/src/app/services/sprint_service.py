@@ -1,9 +1,9 @@
 import uuid
 
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import NotFoundException, BadRequestException
+from app.core.exceptions import BadRequestException, NotFoundException
 from app.models.sprint import Sprint
 from app.models.sprint_story import SprintStory
 from app.schemas.sprint import SprintCreate, SprintUpdate

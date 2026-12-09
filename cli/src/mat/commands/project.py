@@ -1,9 +1,8 @@
-from typing import Optional
 
 import typer
 
 from mat.client import get_client
-from mat.output import render_table, render_detail, success
+from mat.output import render_detail, render_table, success
 
 project_app = typer.Typer(help="Project management")
 
@@ -27,8 +26,8 @@ def show_project(project_id: str):
 @project_app.command("create")
 def create_project(
     name: str = typer.Option(..., prompt=True),
-    agency: Optional[str] = typer.Option(None),
-    contract_number: Optional[str] = typer.Option(None),
+    agency: str | None = typer.Option(None),
+    contract_number: str | None = typer.Option(None),
 ):
     """Create a new project."""
     body = {"name": name}
@@ -43,8 +42,8 @@ def create_project(
 @project_app.command("update")
 def update_project(
     project_id: str,
-    name: Optional[str] = typer.Option(None),
-    status: Optional[str] = typer.Option(None),
+    name: str | None = typer.Option(None),
+    status: str | None = typer.Option(None),
 ):
     """Update a project."""
     body = {}

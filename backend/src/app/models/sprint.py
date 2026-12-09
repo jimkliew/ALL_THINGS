@@ -1,11 +1,11 @@
 import enum
 from datetime import date
 
-from sqlalchemy import String, Text, Enum, Integer, Date, ForeignKey
+from sqlalchemy import Date, Enum, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.models.base import Base, UUIDMixin, TimestampMixin
+from app.models.base import Base, TimestampMixin, UUIDMixin
 
 
 class SprintStatus(str, enum.Enum):

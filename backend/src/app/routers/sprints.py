@@ -8,7 +8,12 @@ from app.core.database import get_db
 from app.core.dependencies import CurrentUser
 from app.core.rbac import require_pm_or_above
 from app.schemas.common import PaginatedResponse
-from app.schemas.sprint import SprintCreate, SprintRead, SprintUpdate, SprintStoryAdd, SprintStoryRemove
+from app.schemas.sprint import (
+    SprintCreate,
+    SprintRead,
+    SprintStoryAdd,
+    SprintUpdate,
+)
 from app.services import sprint_service
 
 nested_router = APIRouter(prefix="/api/projects/{project_id}/sprints", tags=["sprints"])
