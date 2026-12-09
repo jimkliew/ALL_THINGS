@@ -520,7 +520,7 @@ GET    /api/portfolio/approvals
 ### 8.2 WebSocket Events
 
 ```
-ws://api/ws/notifications
+wss://<api-host>/ws/notifications
 
 Events:
 - risk.new           — new risk alert detected

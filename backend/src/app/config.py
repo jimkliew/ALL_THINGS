@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
 
     # API
-    API_HOST: str = "0.0.0.0"
+    API_HOST: str = "127.0.0.1"  # set to 0.0.0.0 via env inside containers
     API_PORT: int = 8000
     DEBUG: bool = True
 

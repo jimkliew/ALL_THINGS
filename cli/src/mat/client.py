@@ -5,6 +5,9 @@ import requests
 from mat.config import get_api_url, load_token
 
 
+REQUEST_TIMEOUT = 30  # seconds
+
+
 class APIClient:
     def __init__(self):
         self.base_url = get_api_url()
@@ -32,19 +35,19 @@ class APIClient:
         return resp.json()
 
     def get(self, path: str, params: dict | None = None) -> dict | list | None:
-        resp = requests.get(f"{self.base_url}{path}", headers=self.headers, params=params)
+        resp = requests.get(f"{self.base_url}{path}", headers=self.headers, params=params, timeout=REQUEST_TIMEOUT)
         return self._handle_response(resp)
 
     def post(self, path: str, json: dict | None = None) -> dict | list | None:
-        resp = requests.post(f"{self.base_url}{path}", headers=self.headers, json=json)
+        resp = requests.post(f"{self.base_url}{path}", headers=self.headers, json=json, timeout=REQUEST_TIMEOUT)
         return self._handle_response(resp)
 
     def put(self, path: str, json: dict | None = None) -> dict | list | None:
-        resp = requests.put(f"{self.base_url}{path}", headers=self.headers, json=json)
+        resp = requests.put(f"{self.base_url}{path}", headers=self.headers, json=json, timeout=REQUEST_TIMEOUT)
         return self._handle_response(resp)
 
     def delete(self, path: str) -> dict | list | None:
-        resp = requests.delete(f"{self.base_url}{path}", headers=self.headers)
+        resp = requests.delete(f"{self.base_url}{path}", headers=self.headers, timeout=REQUEST_TIMEOUT)
         return self._handle_response(resp)
 
 
